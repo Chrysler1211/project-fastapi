@@ -19,7 +19,7 @@ def Create_Account(data: schemas.Account_info, db: Session = Depends(get_db)):
 
     data.Password = utils.hash(data.Password)
 
-    create_account = models.Account(**data.dict())
+    create_account = models.Account(**data.model_dump())
    
 
     db.add(create_account)
