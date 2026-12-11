@@ -8,5 +8,11 @@ jobs:
     steps:
     - name: pulling this repo
       uses: actions/checkout@v4
-    - name: Hello chrysler
-      run:  echo "Sup C"
+    - name: installing this mf python
+      uses: actions/setup-python@v7
+      with:
+          python-version: '3.15'
+    - name: updating our pip
+      run: python -m pip install --upgrade pip
+    - name: dependencies
+      run: pip install -r requirements.txt
